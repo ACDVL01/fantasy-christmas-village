@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <meta name="theme-color" content="#102421" />
+    <meta name="description" content="漫游幻想圣诞小镇，在星光与落雪之间探索木屋、圣诞树和旋转木马。" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <title>幻想圣诞小镇 · Winter Village</title>
+  </head>
+  <body>
+    <svg class="ui-icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="i-star" viewBox="0 0 24 24">
+        <path d="M12 1.8 14 9.7 22.2 12 14 14.2 12 22.2 9.8 14.2 1.8 12 9.8 9.7Z" fill="currentColor" stroke="none" />
+      </symbol>
+      <symbol id="i-snow" viewBox="0 0 24 24">
+        <path d="M12 2v20M3.34 7l17.32 10M3.34 17 20.66 7M9 4l3 3 3-3M9 20l3-3 3 3M3.57 10.6l4.1-1.1-1.1-4.1m13.86 8-4.1 1.1 1.1 4.1M6.57 18.6l1.1-4.1-4.1-1.1m13.86-8-1.1 4.1 4.1 1.1" />
+      </symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24">
+        <path d="M20.4 15.3a8.8 8.8 0 0 1-11.7-11.7A8.8 8.8 0 1 0 20.4 15.3Z" />
+      </symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5" />
+      </symbol>
+      <symbol id="i-sliders" viewBox="0 0 24 24">
+        <path d="M4 6h2.5m5 0H20M4 12h8.5m5 0H20M4 18h2.5m5 0H20" />
+        <circle cx="9" cy="6" r="2.5" /><circle cx="15" cy="12" r="2.5" /><circle cx="9" cy="18" r="2.5" />
+      </symbol>
+      <symbol id="i-mouse" viewBox="0 0 24 24">
+        <rect x="6" y="3" width="12" height="18" rx="6" />
+        <path d="M12 6.6v3.1" />
+      </symbol>
+      <symbol id="i-pointer" viewBox="0 0 24 24">
+        <path d="m5 3 14 9-6.3 1.1L10 19Z" />
+        <path d="m12.7 13.1 3.1 6.1" />
+      </symbol>
+      <symbol id="i-letter" viewBox="0 0 24 24">
+        <rect x="3.5" y="6" width="17" height="12" rx="2" /><path d="m4 7 8 6 8-6" />
+      </symbol>
+      <symbol id="i-reset" viewBox="0 0 24 24">
+        <path d="M4 6v5h5M4.5 11a7.8 7.8 0 1 1 .8 6" />
+      </symbol>
+      <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14" /></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6" /></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m7 14 5-5 5 5" /></symbol>
+      <symbol id="i-ride" viewBox="0 0 24 24">
+        <path d="m4 8 8-4 8 4v2H4Zm2 2v7m6-7v7m6-7v7M4 17h16v3H4Z" />
+      </symbol>
+    </svg>
+
+    <main id="village" class="village" aria-label="幻想圣诞小镇">
+      <canvas id="world" tabindex="-1" aria-label="可旋转和探索的圣诞小镇三维场景"></canvas>
+      <div class="scene-shade" aria-hidden="true"></div>
+
+      <header class="hud-header">
+        <div class="wordmark" aria-label="Winter Village">
+          <span class="wordmark-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40">
+              <rect x="2.25" y="2.25" width="35.5" height="35.5" rx="11" />
+              <path d="M20 8.8 22.6 17.4 31.2 20 22.6 22.6 20 31.2 17.4 22.6 8.8 20 17.4 17.4Z" />
+              <circle cx="29.4" cy="10.6" r="1" /><circle cx="10.6" cy="29.4" r="1" />
+            </svg>
+          </span>
+          <span class="wordmark-name">WINTER VILLAGE<span>冬日微缩世界</span></span>
+        </div>
+
+        <div class="settings-area">
+          <div class="weatherbar">
+            <span class="weather-indicator">
+              <svg class="icon" aria-hidden="true"><use id="weather-icon" href="#i-snow" /></svg>
+              <span id="weather-label">冬夜 · 飘雪</span>
+            </span>
+            <button type="button" class="settings-trigger" id="settings-trigger" aria-controls="settings" aria-expanded="false" aria-label="小镇设置">
+              <svg class="icon" aria-hidden="true"><use href="#i-sliders" /></svg>
+              <span>设置</span>
+            </button>
+          </div>
+          <section class="settings-panel" id="settings" aria-labelledby="settings-heading" hidden>
+            <div class="settings-heading">
+              <h2 id="settings-heading">小镇设置</h2>
+              <button type="button" id="settings-close" class="icon-button close-settings" aria-label="关闭设置">
+                <svg class="icon" aria-hidden="true"><use href="#i-close" /></svg>
+              </button>
+            </div>
+            <div class="time-segment" role="group" aria-label="光照时段">
+              <button type="button" data-day="false" aria-pressed="true">
+                <svg class="icon" aria-hidden="true"><use href="#i-moon" /></svg>冬夜
+              </button>
+              <button type="button" data-day="true" aria-pressed="false">
+                <svg class="icon" aria-hidden="true"><use href="#i-sun" /></svg>晴昼
+              </button>
+            </div>
+            <div class="settings-options">
+              <label class="setting"><span>地面积雪</span><input type="checkbox" role="switch" data-setting="snowCover" checked /><span class="switch" aria-hidden="true"></span></label>
+              <label class="setting"><span>飘雪</span><input type="checkbox" role="switch" data-setting="snow" checked /><span class="switch" aria-hidden="true"></span></label>
+              <label class="setting"><span>节日灯光</span><input type="checkbox" role="switch" data-setting="lights" checked /><span class="switch" aria-hidden="true"></span></label>
+              <label class="setting"><span>旋转木马</span><input type="checkbox" role="switch" data-setting="carousel" checked /><span class="switch" aria-hidden="true"></span></label>
+              <label class="setting"><span>视角跟随人物</span><input type="checkbox" role="switch" data-setting="follow" /><span class="switch" aria-hidden="true"></span></label>
+            </div>
+            <button type="button" class="reset-panel" data-reset>
+              <svg class="icon" aria-hidden="true"><use href="#i-reset" /></svg>恢复初始视角
+            </button>
+          </section>
+        </div>
+      </header>
+
+      <section class="scene-title" aria-labelledby="village-title">
+        <p class="scene-kicker"><span aria-hidden="true"></span>A WINTER FAIRYTALE</p>
+        <h1 id="village-title">幻想圣诞<span>小镇</span></h1>
+        <p class="scene-description">绕着星光广场漫步，<br class="description-break" />拜访雪中的木屋。</p>
+      </section>
+
+      <button type="button" class="firework-gift-marker" id="firework-gift-marker" aria-label="打开闪光礼盒" hidden>
+        <svg class="icon" aria-hidden="true"><use href="#i-star" /></svg>
+        <span>闪光礼盒</span>
+      </button>
+
+      <div class="feedback" id="feedback" role="status" aria-live="polite" hidden>
+        <svg class="icon" aria-hidden="true"><use href="#i-star" /></svg>
+        <span id="feedback-label"></span>
+      </div>
+
+      <ul class="wish-feed-accessible" id="wish-feed-accessible" aria-label="祝福墙最新留言"></ul>
+
+      <div class="wish-dock" id="wish-dock">
+        <section class="wish-panel" id="wish-panel" role="region" aria-labelledby="wish-title" tabindex="-1" hidden>
+          <header class="wish-header">
+            <h2 id="wish-title">写下祝福</h2>
+            <button type="button" class="icon-button" id="wish-close" aria-label="关闭祝福留言">
+              <svg class="icon" aria-hidden="true"><use href="#i-close" /></svg>
+            </button>
+          </header>
+          <form id="wish-form">
+            <label for="wish-visitor">访客 ID</label>
+            <input type="text" id="wish-visitor" name="visitorId" maxlength="36" autocomplete="nickname" spellcheck="false" />
+            <div class="wish-field-heading">
+              <label for="wish-message">祝福语</label>
+              <span id="wish-count">0/72</span>
+            </div>
+            <textarea id="wish-message" name="message" rows="3" maxlength="144" aria-describedby="wish-count" placeholder="愿这个冬天……"></textarea>
+            <p class="wish-status" id="wish-status" role="status" hidden></p>
+            <div class="wish-actions">
+              <button type="button" class="wish-view" id="wish-view">查看祝福墙</button>
+              <button type="submit" class="wish-submit" id="wish-submit">挂到墙上</button>
+            </div>
+          </form>
+        </section>
+        <button type="button" class="wish-trigger" id="wish-trigger" aria-controls="wish-panel" aria-expanded="false">
+          <svg class="icon" aria-hidden="true"><use href="#i-letter" /></svg>
+          <span>写下祝福</span>
+        </button>
+      </div>
+
+      <footer class="hud-footer">
+        <aside class="desktop-help" aria-label="操作提示">
+          <div class="help-step">
+            <div class="keys" aria-hidden="true"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div>
+            <span aria-label="WASD 或方向键移动">移动</span>
+          </div>
+          <div class="help-step">
+            <svg class="icon" aria-hidden="true"><use href="#i-mouse" /></svg>
+            <span>拖动视角</span>
+          </div>
+          <div class="help-step">
+            <svg class="icon" aria-hidden="true"><use href="#i-pointer" /></svg>
+            <span>点击探索</span>
+          </div>
+        </aside>
+
+        <div class="touch-controls">
+          <p class="touch-hint" id="touch-hint">点击地面前往 · 拖动视角</p>
+          <div class="touch-pad" role="group" aria-label="方向键" aria-describedby="touch-hint">
+            <button class="touch-key touch-key--up" type="button" data-move="ArrowUp" aria-label="向前">
+              <svg class="icon" aria-hidden="true"><use href="#i-chevron" /></svg>
+            </button>
+            <button class="touch-key touch-key--left" type="button" data-move="ArrowLeft" aria-label="向左">
+              <svg class="icon" aria-hidden="true"><use href="#i-chevron" /></svg>
+            </button>
+            <button class="touch-key touch-key--down" type="button" data-move="ArrowDown" aria-label="向后">
+              <svg class="icon" aria-hidden="true"><use href="#i-chevron" /></svg>
+            </button>
+            <button class="touch-key touch-key--right" type="button" data-move="ArrowRight" aria-label="向右">
+              <svg class="icon" aria-hidden="true"><use href="#i-chevron" /></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="scene-toolbar" role="group" aria-label="视角与乘坐">
+          <button type="button" class="ride-button" id="ride-button" hidden>
+            <svg class="icon" aria-hidden="true"><use href="#i-ride" /></svg>
+            <span id="ride-label">乘坐木马</span>
+          </button>
+          <div class="camera-tools">
+            <button type="button" class="icon-button" data-zoom="1" aria-label="缩小视角" title="缩小视角">
+              <svg class="icon" aria-hidden="true"><use href="#i-minus" /></svg>
+            </button>
+            <button type="button" class="icon-button" data-zoom="-1" aria-label="放大视角" title="放大视角">
+              <svg class="icon" aria-hidden="true"><use href="#i-plus" /></svg>
+            </button>
+            <button type="button" class="icon-button toolbar-reset" data-reset aria-label="恢复初始视角" title="恢复初始视角">
+              <svg class="icon" aria-hidden="true"><use href="#i-reset" /></svg>
+            </button>
+          </div>
+        </div>
+      </footer>
+
+      <div id="scene-loading" class="scene-loading" role="status">
+        <div class="loading-card">
+          <svg class="icon loading-star" aria-hidden="true"><use href="#i-star" /></svg>
+          <p id="loading-message">正在点亮小镇</p>
+        </div>
+      </div>
+    </main>
+    <noscript><p class="javascript-required">启用 JavaScript 即可进入幻想圣诞小镇。</p></noscript>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
